@@ -159,7 +159,7 @@ public partial class WindowViewModel
     #region Help
 
     [RelayCommand]
-    private void OpenAbout() => MainViewModel.GoToPageByType<AboutPageViewModel>();
+    private void OpenAbout() => MainViewModel.GoToPageByType<IdeAboutPageViewModel>();
 
     [RelayCommand]
     private void OpenMIPSCheatSheet() => MainViewModel.GoToPageByType<CheatSheetViewModel>();
@@ -168,7 +168,7 @@ public partial class WindowViewModel
     private void OpenWelcome() => MainViewModel.GoToPageByType<WelcomePageViewModel>();
 
     [RelayCommand]
-    private void OpenSettings() => MainViewModel.GoToPageByType<SettingsPageViewModel>();
+    private void OpenSettings() => MainViewModel.GoToPageByType<IdeSettingsPageViewModel>();
 
     #endregion
 }

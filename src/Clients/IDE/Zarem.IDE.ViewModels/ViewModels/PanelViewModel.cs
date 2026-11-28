@@ -3,16 +3,16 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using System.Collections.ObjectModel;
 using System.Threading.Tasks;
+using Zarem.Services;
 using Zarem.Services.Popup;
 using Zarem.Services.Popup.Enums;
 using Zarem.Services.Popup.Models;
-using Zarem.IDE.ViewModels.Pages.Abstract;
-using Zarem.Services;
+using Zarem.ViewModels.Pages.Abstract;
 
 namespace Zarem.IDE.ViewModels;
 
 /// <summary>
-/// A view model for tracking the open files.
+/// A view model for tracking the open pages.
 /// </summary>
 public partial class PanelViewModel : ObservableObject
 {
@@ -33,7 +33,7 @@ public partial class PanelViewModel : ObservableObject
     }
 
     /// <summary>
-    /// Gets or sets the currently selected file.
+    /// Gets or sets the currently selected page.
     /// </summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsPageOpen))]

@@ -16,17 +16,17 @@
         <ResourceDictionary>
 
             <!--  Sections Types  -->
-            <SolidColorBrush x:Key="OpCodeSection" Color="{ThemeResource Color4Bright}" />
-            <SolidColorBrush x:Key="FuncCodeSection" Color="{ThemeResource Color5Bright}" />
-            <SolidColorBrush x:Key="RegFuncCodeSection" Color="{ThemeResource Color8Bright}" />
-            <SolidColorBrush x:Key="GPRSection" Color="{ThemeResource Color1Bright}" />
-            <SolidColorBrush x:Key="CPRSection" Color="{ThemeResource Color2Bright}" />
-            <SolidColorBrush x:Key="ImmSection" Color="{ThemeResource Color3Bright}" />
-            <SolidColorBrush x:Key="FormatSection" Color="{ThemeResource Color7Bright}" />
+            <SolidColorBrush x:Key="OpCodeSection" Color="{ThemeResource Color4Light}" />
+            <SolidColorBrush x:Key="FuncCodeSection" Color="{ThemeResource Color5Light}" />
+            <SolidColorBrush x:Key="RegFuncCodeSection" Color="{ThemeResource Color8Light}" />
+            <SolidColorBrush x:Key="GPRSection" Color="{ThemeResource Color1Light}" />
+            <SolidColorBrush x:Key="CPRSection" Color="{ThemeResource Color2Light}" />
+            <SolidColorBrush x:Key="ImmSection" Color="{ThemeResource Color3Light}" />
+            <SolidColorBrush x:Key="FormatSection" Color="{ThemeResource Color7Light}" />
             <LinearGradientBrush x:Key="GeneralOrCoRegisterSection" StartPoint="0.5,0" EndPoint="0.5,1">
                 <GradientStopCollection>
-                    <GradientStop Offset="0" Color="{ThemeResource Color1Bright}" />
-                    <GradientStop Offset="1" Color="{ThemeResource Color2Bright}" />
+                    <GradientStop Offset="0" Color="{ThemeResource Color1Light}" />
+                    <GradientStop Offset="1" Color="{ThemeResource Color2Light}" />
                 </GradientStopCollection>
             </LinearGradientBrush>
 

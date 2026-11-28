@@ -48,6 +48,7 @@
             Grid.Column="1"
             HorizontalAlignment="Left"
             VerticalAlignment="Top">
+
             <!--  File  -->
             <MenuBarItem x:Uid="/TitleBar/FileMBI" Title="File">
                 <MenuBarItem.KeyboardAccelerators>
