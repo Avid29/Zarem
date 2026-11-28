@@ -36,6 +36,8 @@ public partial class WindowViewModel : ObservableRecipient
         OverlayViewModel = overlayViewModel;
 
         IsActive = true;
+
+        MainViewModel.WindowViewModel = this;
     }
 
     /// <summary>
