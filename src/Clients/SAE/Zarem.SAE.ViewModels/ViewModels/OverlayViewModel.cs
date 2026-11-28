@@ -1,6 +1,7 @@
 ﻿// Avishai Dernis 2026
 
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using System.Collections.Generic;
 using Zarem.Services;
 using Zarem.ViewModels.Pages.Abstract;
@@ -63,6 +64,7 @@ public partial class OverlayViewModel : ObservableObject
     /// <summary>
     /// Navigates back a page.
     /// </summary>
+    [RelayCommand]
     public void GoBack()
     {
         var prevPage = _navStack.Count is not 0 ? _navStack.Pop() : null;
@@ -72,6 +74,7 @@ public partial class OverlayViewModel : ObservableObject
     /// <summary>
     /// Closes the current resource.
     /// </summary>
+    [RelayCommand]
     public void Close()
     {
         CurrentPage = null;

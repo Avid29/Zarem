@@ -29,9 +29,51 @@
         </selectors:PageTemplateSelector>
     </UserControl.Resources>
 
-    <ContentControl
-        HorizontalContentAlignment="Stretch"
-        VerticalContentAlignment="Stretch"
-        Content="{x:Bind ViewModel.CurrentPage, Mode=OneWay}"
-        ContentTemplateSelector="{StaticResource PageTemplateSelector}" />
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="0.25*" />
+            <ColumnDefinition Width="*" MaxWidth="1200" />
+            <ColumnDefinition Width="0.25*" />
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="0.25*" />
+            <RowDefinition Height="auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="0.25*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel
+            Grid.Row="1"
+            Grid.Column="1"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Top"
+            Orientation="Horizontal">
+            <Button Command="{x:Bind ViewModel.CloseCommand, Mode=OneWay}">
+                <SymbolIcon Symbol="Clear" />
+            </Button>
+        </StackPanel>
+
+        <Grid
+            Grid.Row="2"
+            Grid.Column="1"
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Stretch"
+            Background="{ThemeResource TabViewBackgroundBrush}"
+            BorderThickness="1"
+            CornerRadius="4">
+            <Grid.BorderBrush>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                    <GradientStop Offset="0" Color="{StaticResource ZaremRedColor}" />
+                    <GradientStop Offset="1" Color="{StaticResource ZaremOrangeColor}" />
+                </LinearGradientBrush>
+            </Grid.BorderBrush>
+            <ContentControl
+                HorizontalContentAlignment="Stretch"
+                VerticalContentAlignment="Stretch"
+                Content="{x:Bind ViewModel.CurrentPage, Mode=OneWay}"
+                ContentTemplateSelector="{StaticResource PageTemplateSelector}" />
+        </Grid>
+    </Grid>
+
 </UserControl>

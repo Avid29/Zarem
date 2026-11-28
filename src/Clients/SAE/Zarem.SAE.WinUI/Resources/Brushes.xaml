@@ -69,18 +69,4 @@
         </ResourceDictionary>
     </ResourceDictionary.ThemeDictionaries>
 
-    <!--  Colors  -->
-    <Color x:Key="Color1Bright">#FE8482</Color>
-    <Color x:Key="Color2Bright">#FFC47A</Color>
-    <Color x:Key="Color3Bright">#F8FC8B</Color>
-    <Color x:Key="Color4Bright">#A7FA95</Color>
-    <Color x:Key="Color5Bright">#73EEFD</Color>
-    <Color x:Key="Color6Bright">#77A7FD</Color>
-    <Color x:Key="Color7Bright">#9B88FC</Color>
-    <Color x:Key="Color8Bright">#FA9EF6</Color>
-
-    <!--  Zarem Colors  -->
-    <Color x:Key="ZaremBlueColor">#034AC9</Color>
-    <Color x:Key="ZaremPurpleColor">#5838FA</Color>
-
 </ResourceDictionary>
