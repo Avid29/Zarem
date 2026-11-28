@@ -162,4 +162,16 @@
   <data name="LanguageOptionsSE.Description" xml:space="preserve">
     <value>ניהול השפות בשימוש ברחבי האפליקציה.</value>
   </data>
+  <data name="EmulatorSettingsTitle" xml:space="preserve">
+    <value>הגדרות אמולציה</value>
+  </data>
+  <data name="SelectBiosFileBTN.Content" xml:space="preserve">
+    <value>בחר קובץ</value>
+  </data>
+  <data name="SelectBiosSC.Header" xml:space="preserve">
+    <value>הגדרת BIOS</value>
+  </data>
+  <data name="SelectBiosSC.Description" xml:space="preserve">
+    <value>בחר את הקובץ ROM להפעיל את BIOS של המחשב.</value>
+  </data>
 </root>

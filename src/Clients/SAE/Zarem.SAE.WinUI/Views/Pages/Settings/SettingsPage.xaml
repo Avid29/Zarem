@@ -54,6 +54,11 @@
                                 <local:AppSettingsSubPage ViewModel="{x:Bind}" />
                             </DataTemplate>
                         </selectors:SettingsSubPageTemplateSelector.AppPageTemplate>
+                        <selectors:SettingsSubPageTemplateSelector.EmulatorPageTemplate>
+                            <DataTemplate x:DataType="isvms:EmulatorSettingsViewModel">
+                                <local:EmulatorSettingsSubPage ViewModel="{x:Bind}" />
+                            </DataTemplate>
+                        </selectors:SettingsSubPageTemplateSelector.EmulatorPageTemplate>
                     </selectors:SettingsSubPageTemplateSelector>
                 </ContentControl.ContentTemplateSelector>
             </ContentControl>

@@ -2,6 +2,7 @@
 
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Zarem.SAE.ViewModels.Pages.Settings;
 using Zarem.ViewModels.Pages.Settings;
 
 namespace Zarem.SAE.Selectors;
@@ -14,20 +15,16 @@ public partial class SettingsSubPageTemplateSelector : DataTemplateSelector
     public DataTemplate? AppPageTemplate { get; set; }
 
     /// <summary>
-    /// Gets the <see cref="DataTemplate"/> for a <see cref="EditorSettingsViewModel"/>."/>
+    /// Gets the <see cref="DataTemplate"/> for a <see cref="AppSettingsViewModel"/>."/>
     /// </summary>
-    public DataTemplate? EditorPageTemplate { get; set; }
-
-    /// <summary>
-    /// Gets the <see cref="DataTemplate"/> for a <see cref="AssemblerSettingsViewModel"/>.
-    /// </summary>
-    public DataTemplate? AssemblerPageTemplate { get; set; }
+    public DataTemplate? EmulatorPageTemplate { get; set; }
 
     protected override DataTemplate? SelectTemplateCore(object item)
     {
         return item switch
         {
             AppSettingsViewModel => AppPageTemplate,
+            EmulatorSettingsViewModel => EmulatorPageTemplate,
             _ => null,
         };
     }

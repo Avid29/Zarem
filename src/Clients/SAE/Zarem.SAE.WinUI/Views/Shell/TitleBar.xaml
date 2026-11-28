@@ -63,7 +63,7 @@
                 </MenuFlyoutItem>
                 <MenuFlyoutSeparator />
                 <MenuFlyoutItem
-                    x:Uid="/TitleBar/SelectBIOSfileMFI"
+                    x:Uid="/TitleBar/SelectBiosFileMFI"
                     Command="{x:Bind ViewModel.ConfigureBIOSCommand, Mode=OneWay}"
                     Text="Configure BIOS ROM">
                     <MenuFlyoutItem.Icon>

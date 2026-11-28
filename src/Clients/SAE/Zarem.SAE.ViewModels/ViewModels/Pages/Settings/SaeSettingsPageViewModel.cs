@@ -1,7 +1,7 @@
 ﻿// Avishai Dernis 2025
 
-using CommunityToolkit.Mvvm.Input;
 using System.Collections.ObjectModel;
+using Zarem.SAE.Services;
 using Zarem.Services;
 using Zarem.Services.Settings;
 using Zarem.Services.Versioning;
@@ -17,10 +17,11 @@ public partial class SaeSettingsPageViewModel : SettingsPageViewModelBase
     /// <summary>
     /// Initializes a new instance of the <see cref="SaeSettingsPageViewModel"/> class.
     /// </summary>
-    public SaeSettingsPageViewModel(ILocalizationService localizationService, ISettingsService settingsService, IVersioningService versioningService) : base(localizationService)
+    public SaeSettingsPageViewModel(ILocalizationService localizationService, IEmulatorService emulatorService, ISettingsService settingsService, IVersioningService versioningService) : base(localizationService)
     {
         SubPages = [
             new SaeAppSettingsViewModel(localizationService, settingsService, versioningService),
+            new EmulatorSettingsViewModel(localizationService, emulatorService),
             ];
     }
 

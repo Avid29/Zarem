@@ -162,4 +162,16 @@
   <data name="LanguageOptionsSE.Description" xml:space="preserve">
     <value>Manage the language(s) used throughout the app.</value>
   </data>
+  <data name="EmulatorSettingsTitle" xml:space="preserve">
+    <value>Emulation Settings</value>
+  </data>
+  <data name="SelectBiosFileBTN.Content" xml:space="preserve">
+    <value>Select File</value>
+  </data>
+  <data name="SelectBiosSC.Header" xml:space="preserve">
+    <value>Configure BIOS</value>
+  </data>
+  <data name="SelectBiosSC.Description" xml:space="preserve">
+    <value>Select the ROM file to boot as to system BIOS.</value>
+  </data>
 </root>
