@@ -3,7 +3,13 @@
 
     <ResourceDictionary.ThemeDictionaries>
         <ResourceDictionary x:Key="Dark">
-            <!--  Colors  -->
+            <!--  Background Colors  -->
+            <Color x:Key="PrimaryBackgroundColor">#131215</Color>
+            <Color x:Key="SecondaryBackgroundColor">#161518</Color>
+            <Color x:Key="TitleBarBackgroundColor">#222024</Color>
+            <Color x:Key="TabViewBackgroundColor">#131215</Color>
+
+            <!--  Accent Colors  -->
             <Color x:Key="Color1">#FE8482</Color>
             <Color x:Key="Color2">#FFC47A</Color>
             <Color x:Key="Color3">#F8FC8B</Color>
@@ -13,9 +19,31 @@
             <Color x:Key="Color7">#9B88FC</Color>
             <Color x:Key="Color8">#FA9EF6</Color>
 
+            <!--  Background Brushes  -->
+            <SolidColorBrush x:Key="PrimaryBackgroundBrush" Color="{ThemeResource PrimaryBackgroundColor}" />
+            <AcrylicBrush
+                x:Key="SideBarBackgroundBrush"
+                TintColor="{ThemeResource SecondaryBackgroundColor}"
+                TintOpacity="0.5" />
+            <AcrylicBrush
+                x:Key="TitleBarBackgroundBrush"
+                TintColor="{ThemeResource TitleBarBackgroundColor}"
+                TintOpacity="0.8" />
+            <AcrylicBrush
+                x:Key="TabViewBackgroundBrush"
+                TintColor="{ThemeResource TabViewBackgroundColor}"
+                TintOpacity="0.8" />
+            <SolidColorBrush x:Key="FooterBackgroundBrush" Color="#222024" />
+
         </ResourceDictionary>
         <ResourceDictionary x:Key="Light">
-            <!--  Colors  -->
+            <!--  Background Colors  -->
+            <Color x:Key="PrimaryBackgroundColor">#F5F3F2</Color>
+            <Color x:Key="SecondaryBackgroundColor">#F0F0F0</Color>
+            <Color x:Key="TitleBarBackgroundColor">#E2E1E0</Color>
+            <Color x:Key="TabViewBackgroundColor">#E7E6E4</Color>
+
+            <!--  Accent Colors  -->
             <Color x:Key="Color1">#7e0301</Color>
             <Color x:Key="Color2">#804600</Color>
             <Color x:Key="Color3">#909504</Color>
@@ -24,6 +52,25 @@
             <Color x:Key="Color6">#022d7e</Color>
             <Color x:Key="Color7">#17037c</Color>
             <Color x:Key="Color8">#61055c</Color>
+
+            <!--  Background Brushes  -->
+            <SolidColorBrush x:Key="PrimaryBackgroundBrush" Color="{ThemeResource PrimaryBackgroundColor}" />
+            <AcrylicBrush
+                x:Key="SideBarBackgroundBrush"
+                TintColor="{ThemeResource SecondaryBackgroundColor}"
+                TintOpacity="0.75" />
+            <AcrylicBrush
+                x:Key="TitleBarBackgroundBrush"
+                TintColor="{ThemeResource TitleBarBackgroundColor}"
+                TintOpacity="0.8" />
+            <AcrylicBrush
+                x:Key="TabViewBackgroundBrush"
+                TintColor="{ThemeResource TabViewBackgroundColor}"
+                TintOpacity="0.8" />
+            <AcrylicBrush
+                x:Key="FooterBackgroundBrush"
+                TintColor="#F0F0F0"
+                TintOpacity="0.75" />
         </ResourceDictionary>
     </ResourceDictionary.ThemeDictionaries>
 

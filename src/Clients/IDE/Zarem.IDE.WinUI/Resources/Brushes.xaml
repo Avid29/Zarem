@@ -3,26 +3,6 @@
 
     <ResourceDictionary.ThemeDictionaries>
         <ResourceDictionary x:Key="Dark">
-            <!--  Background Colors  -->
-            <Color x:Key="TitleBarBackgroundColor">#222024</Color>
-            <Color x:Key="TabViewBackgroundColor">#131215</Color>
-            <Color x:Key="PrimaryBackgroundColor">#131215</Color>
-
-            <SolidColorBrush x:Key="PrimaryBackgroundBrush" Color="{ThemeResource PrimaryBackgroundColor}" />
-            <AcrylicBrush
-                x:Key="TitleBarBackgroundBrush"
-                TintColor="{ThemeResource TitleBarBackgroundColor}"
-                TintOpacity="0.8" />
-            <AcrylicBrush
-                x:Key="TabViewBackgroundBrush"
-                TintColor="{ThemeResource TabViewBackgroundColor}"
-                TintOpacity="0.8" />
-            <AcrylicBrush
-                x:Key="SideBarBackgroundBrush"
-                TintColor="#161518"
-                TintOpacity="0.5" />
-            <SolidColorBrush x:Key="FooterBackgroundBrush" Color="#222024" />
-
             <!--  Syntax Highlighting  -->
             <Color x:Key="InstructionHighlightColor">#A7FA95</Color>
             <Color x:Key="RegisterHighlightColor">#FE8482</Color>
@@ -39,7 +19,6 @@
             <Color x:Key="WarningUnderlineColor">#FFAA00</Color>
             <Color x:Key="MessageUnderlineColor">#00AAFF</Color>
 
-
             <!--  Status Bar  -->
             <Color x:Key="NotReadyStatusBarBackgroundColor">#2E3238</Color>
             <Color x:Key="ReadyStatusBarBackgroundColor">#004D99</Color>
@@ -54,28 +33,6 @@
 
         </ResourceDictionary>
         <ResourceDictionary x:Key="Light">
-            <!--  Background Colors  -->
-            <Color x:Key="TitleBarBackgroundColor">#E2E1E0</Color>
-            <Color x:Key="TabViewBackgroundColor">#E7E6E4</Color>
-            <Color x:Key="PrimaryBackgroundColor">#F5F3F2</Color>
-            <SolidColorBrush x:Key="PrimaryBackgroundBrush" Color="{ThemeResource PrimaryBackgroundColor}" />
-            <AcrylicBrush
-                x:Key="TitleBarBackgroundBrush"
-                TintColor="{ThemeResource TitleBarBackgroundColor}"
-                TintOpacity="0.8" />
-            <AcrylicBrush
-                x:Key="TabViewBackgroundBrush"
-                TintColor="{ThemeResource TabViewBackgroundColor}"
-                TintOpacity="0.8" />
-            <AcrylicBrush
-                x:Key="SideBarBackgroundBrush"
-                TintColor="#F0F0F0"
-                TintOpacity="0.75" />
-            <AcrylicBrush
-                x:Key="FooterBackgroundBrush"
-                TintColor="#F0F0F0"
-                TintOpacity="0.75" />
-
             <!--  Syntax Highlighting  -->
             <Color x:Key="InstructionHighlightColor">#166105</Color>
             <Color x:Key="RegisterHighlightColor">#7e0301</Color>
