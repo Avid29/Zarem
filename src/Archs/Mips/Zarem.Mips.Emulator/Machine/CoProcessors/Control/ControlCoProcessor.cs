@@ -33,7 +33,7 @@ public partial class ControlCoProcessor<T> : IMipsCoProcessor<T>, IControlCoProc
 
         Executor = cpu.Config.ExecutionMode switch {
             ExecutionMode.Interpret => new ControlInterpretedExecutor(cpu, this),
-            ExecutionMode.JustInTime => new ControlJitExecutor(),
+            ExecutionMode.JustInTime => ThrowHelper.ThrowNotSupportedException<ICoProcessor<T>.ICoExecutor<MipsInstruction, MipsExecution<T>, MipsGpRegister, MipsTrap>>(),
             _ => ThrowHelper.ThrowArgumentException<ICoProcessor<T>.ICoExecutor<MipsInstruction, MipsExecution<T>, MipsGpRegister, MipsTrap>>(),
         };
     }

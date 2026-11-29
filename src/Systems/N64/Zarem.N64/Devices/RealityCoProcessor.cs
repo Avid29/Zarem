@@ -3,6 +3,7 @@
 using Silk.NET.Direct3D11;
 using Silk.NET.DXGI;
 using System;
+using Zarem.Emulator.Config.Enums;
 using Zarem.Emulator.Devices.Interfaces;
 using Zarem.Emulator.Machine.Memory;
 using Zarem.N64.Devices.Abstract;
@@ -33,11 +34,11 @@ public class RealityCoProcessor : IBusDevice, IDXGraphicsDevice
     /// <summary>
     /// Initializes a new instance of the <see cref="RealityCoProcessor"/> class.
     /// </summary>
-    public RealityCoProcessor(PhysicalBus bus)
+    public RealityCoProcessor(PhysicalBus bus, ExecutionMode mode)
     {
         _childDevices =
         [
-            new N64RealitySignalProcessor(bus),
+            new N64RealitySignalProcessor(bus, mode),
             new RealityDisplayProcessor(),
             new N64MipsInterface(),
             new N64VideoInterface(),

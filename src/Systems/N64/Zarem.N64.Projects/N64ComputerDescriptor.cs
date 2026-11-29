@@ -5,6 +5,7 @@ using Zarem.Attributes;
 using Zarem.Descriptors;
 using Zarem.Emulator.Machine;
 using Zarem.N64.Config;
+using Zarem.N64.Machine;
 
 namespace Zarem.N64;
 
