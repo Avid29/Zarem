@@ -9,7 +9,7 @@ namespace Zarem.RiscV.Emulator.Machine.Registers;
 /// <summary>
 /// A class representing a register file.
 /// </summary>
-public class RiscVGPRegisterFile<T> : RegisterFile<T>
+public class RiscVGPRegisterFile<T> : NumRegisterFile<T>
     where T : unmanaged, IBinaryInteger<T>, IUnsignedNumber<T>
 {
     /// <summary>

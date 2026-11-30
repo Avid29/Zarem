@@ -1,8 +1,8 @@
 ﻿// Avishai Dernis 2026
 
 using CommunityToolkit.Diagnostics;
-using System;
 using System.Numerics;
+using System.Runtime.Intrinsics;
 using Zarem.Emulator.Config.Enums;
 using Zarem.Emulator.Machine.CoProcessors;
 using Zarem.Emulator.Machine.Registers;
@@ -39,5 +39,5 @@ public class VectorCoProcessor<T> : IMipsCoProcessor<T>
     /// <summary>
     /// Gets or sets the register file for the 
     /// </summary>
-    public RegisterFile<UInt128> RegisterFile { get; }
+    public RegisterFile<Vector128<ushort>> RegisterFile { get; }
 }

@@ -41,7 +41,7 @@ public abstract partial class CpuBase<T> : ICpu
     }
 
     /// <inheritdoc/>
-    public abstract RegisterFile<T> RegisterFile { get; }
+    public abstract NumRegisterFile<T> RegisterFile { get; }
 
     /// <inheritdoc/>
     IRegisterFile ICpu.RegisterFile => RegisterFile;

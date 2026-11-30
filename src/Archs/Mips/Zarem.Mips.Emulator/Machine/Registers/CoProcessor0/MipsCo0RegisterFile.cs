@@ -11,7 +11,7 @@ namespace Zarem.Mips.Emulator.Machine.Registers.CoProcessor0;
 /// <summary>
 /// A class representing a MIPS register file.
 /// </summary>
-public class MipsCo0RegisterFile<T> : RegisterFile<T>
+public class MipsCo0RegisterFile<T> : NumRegisterFile<T>
     where T : unmanaged, IBinaryInteger<T>, IUnsignedNumber<T>
 {
     private readonly int _maxTlbIndex;

@@ -12,7 +12,7 @@ namespace Zarem.Mips.Emulator.Machine.Registers;
 /// <summary>
 /// A class representing a MIPS register file.
 /// </summary>
-public unsafe class MipsGPRegisterFile<T> : RegisterFile<T>
+public unsafe class MipsGPRegisterFile<T> : NumRegisterFile<T>
     where T : unmanaged, IBinaryInteger<T>, IUnsignedNumber<T>
 {
     /// <summary>
