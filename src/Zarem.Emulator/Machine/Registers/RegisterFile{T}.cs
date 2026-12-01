@@ -11,10 +11,10 @@ namespace Zarem.Emulator.Machine.Registers;
 /// A register file.
 /// </summary>
 public unsafe class RegisterFile<T> : IRegisterFile<T>, IDisposable
-    where T : unmanaged, IBinaryInteger<T>, IUnsignedNumber<T>
+    where T : unmanaged
 {
     /// <summary>
-    /// Initializes a new instance of the <see cref="RegisterFile{T}"/> class.
+    /// Initializes a new instance of the <see cref="NumRegisterFile{T}"/> class.
     /// </summary>
     public RegisterFile(int count)
     {
@@ -53,10 +53,10 @@ public unsafe class RegisterFile<T> : IRegisterFile<T>, IDisposable
     }
 
     /// <inheritdoc/>
-    ulong IRegisterFile.this[int register]
+     ulong IRegisterFile.this[int register]
     {
-        get => ulong.CreateTruncating(this[register]);
-        set => this[register] = T.CreateTruncating(value);
+        get => throw new NotImplementedException(),
+        set => throw new NotImplementedException(),
     }
 
     /// <inheritdoc/>

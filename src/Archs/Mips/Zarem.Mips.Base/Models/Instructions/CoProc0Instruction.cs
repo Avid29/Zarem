@@ -140,7 +140,7 @@ namespace Zarem.Mips.Models.Instructions;
 /// A struct representing an instruction utilizing coprocessor0.
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 4)]
-public unsafe partial struct CoProc0Instruction : IInstruction
+public partial struct CoProc0Instruction : IInstruction
 {
     [FieldOffset(0)]
     private MipsInstruction _inst;

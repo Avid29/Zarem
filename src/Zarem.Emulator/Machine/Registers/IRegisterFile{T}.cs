@@ -1,14 +1,12 @@
 ﻿// Avishai Dernis 2026
 
-using System.Numerics;
-
 namespace Zarem.Emulator.Machine.Registers;
 
 /// <summary>
-/// An interface for accessing an <see cref="RegisterFile{T}"/>.
+/// An interface for accessing an <see cref="NumRegisterFile{T}"/>.
 /// </summary>
 public unsafe interface IRegisterFile<T> : IRegisterFile
-    where T : unmanaged, IBinaryInteger<T>, IUnsignedNumber<T>
+    where T : unmanaged
 {
     /// <summary>
     /// Gets an unsafe point to the registers

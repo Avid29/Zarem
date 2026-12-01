@@ -5,7 +5,7 @@ using System;
 namespace Zarem.Emulator.Machine.Registers;
 
 /// <summary>
-/// An interface for accessing an <see cref="RegisterFile{T}"/> without a concrete type.
+/// An interface for accessing an <see cref="NumRegisterFile{T}"/> without a concrete type.
 /// </summary>
 public interface IRegisterFile
 {

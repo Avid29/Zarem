@@ -9,7 +9,7 @@ namespace Zarem.Mips.Emulator.Machine.Registers.FloatProcessor;
 /// <summary>
 /// A class representing a MIPS floating-point processor control register file.
 /// </summary>
-public class MipsFloatControlRegisterFile : RegisterFile<uint>
+public class MipsFloatControlRegisterFile : NumRegisterFile<uint>
 {
     private static readonly uint[] _maskTable;
 

@@ -7,7 +7,7 @@ using Zarem.Mips.Emulator.Machine;
 using Zarem.N64.Config;
 using Zarem.N64.Devices;
 
-namespace Zarem.N64;
+namespace Zarem.N64.Machine;
 
 /// <summary>
 /// An N64 <see cref="ComputerBase"/>.
@@ -22,7 +22,7 @@ public class Nintendo64 : MipsComputer
     public Nintendo64(N64EmulatorConfig config) : base(config, false)
     {
         _cartridgeSlot = new N64CartridgeSlot();
-        RealityCoProcessor = new RealityCoProcessor(Memory.Physical);
+        RealityCoProcessor = new RealityCoProcessor(Memory.Physical, Config.ExecutionMode);
 
         RemapDevices();
     }

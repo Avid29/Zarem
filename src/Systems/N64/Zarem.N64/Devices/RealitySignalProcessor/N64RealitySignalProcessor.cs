@@ -3,10 +3,16 @@
 using CommunityToolkit.HighPerformance;
 using System;
 using System.Buffers.Binary;
+using Zarem.Emulator.Config.Enums;
 using Zarem.Emulator.Devices.MemoryBacking;
 using Zarem.Emulator.Extensions;
 using Zarem.Emulator.Machine.Memory;
+using Zarem.Mips.Emulator.Config;
+using Zarem.Mips.Emulator.Machine;
+using Zarem.Mips.Models.Versioning;
+using Zarem.Models.Enums;
 using Zarem.N64.Devices.Abstract;
+using Zarem.N64.Devices.RealitySignalProcessor.Memory;
 
 namespace Zarem.N64.Devices.RealitySignalProcessor;
 
@@ -21,18 +27,26 @@ public partial class N64RealitySignalProcessor : N64DmaDeviceBase
     private const ulong RegisterOffset = 0x4_0000;
     private const ulong RegisterSize = 0x20;
 
-    private readonly FlatMemoryStore _dMem;
-    private readonly FlatMemoryStore _iMem;
+    private readonly MipsCpu<uint> _cpu;
+    private readonly RspMemory _dMem;
+    private readonly RspMemory _iMem;
     private readonly FlatMemoryStore _regs;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="N64RealitySignalProcessor"/> class.
     /// </summary>
-    public N64RealitySignalProcessor(PhysicalBus bus) : base(bus)
+    public N64RealitySignalProcessor(PhysicalBus bus, ExecutionMode mode) : base(bus)
     {
-        _dMem = new(DataMemorySize);
-        _iMem = new(InstructionMemorySize);
+        _dMem = new(DataMemorySize, true);
+        _iMem = new(InstructionMemorySize, false);
         _regs = new(RegisterSize);
+
+        // Setup RSP CPU with tight data and instruction memory
+        var memoryMapper = new MemoryMapper();
+        memoryMapper.MapDevice(0x0, _dMem);
+        memoryMapper.MapDevice(InstructionMemoryOffset, _iMem);
+        var childBus = new PhysicalBus(memoryMapper, Endianness.Big);
+        _cpu = new MipsCpu<uint>(new MipsEmulatorConfig(MipsVersionInfo.Parse("MipsIII"), mode), childBus);
 
         // Initialize SP_STATUS_REG (Offset 0x10 in the register block) as halted (bit 0 set)
         // This is done with command 0x2 (set halt)
@@ -74,7 +88,7 @@ public partial class N64RealitySignalProcessor : N64DmaDeviceBase
                 case RspRegister.Status:
                     HandleStatusRegisterWrite(value);
                     return;
-                    
+
                 // Initiate DMA transfer
                 case RspRegister.ReadLength:
                 case RspRegister.WriteLength:
@@ -125,8 +139,8 @@ public partial class N64RealitySignalProcessor : N64DmaDeviceBase
         FlatMemoryStore? device;
         (device, deviceOffset) = offset switch
         {
-            >= 0 and < DataMemorySize => (_dMem, offset),
-            >= InstructionMemoryOffset and < InstructionMemoryOffset + InstructionMemorySize => (_iMem, offset - InstructionMemoryOffset),
+            >= 0 and < DataMemorySize => (_dMem.MemoryStore, offset),
+            >= InstructionMemoryOffset and < InstructionMemoryOffset + InstructionMemorySize => (_iMem.MemoryStore, offset - InstructionMemoryOffset),
             >= RegisterOffset and < RegisterOffset + RegisterSize => (_regs, offset - RegisterOffset),
             _ => (null, offset),
         };

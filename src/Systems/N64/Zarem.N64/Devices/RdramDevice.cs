@@ -2,6 +2,7 @@
 
 using System;
 using Zarem.Emulator.Devices;
+using Zarem.N64.Machine;
 
 namespace Zarem.N64.Devices;
 

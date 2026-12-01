@@ -9,7 +9,7 @@ using Zarem.Mips.Models.Versioning.Enums;
 
 namespace Test.Mips.Emulator;
 
-public sealed record MipsEmulatorTestCase<T, TFloat> : MipsEmulatorTestCase
+public record MipsEmulatorTestCase<T, TFloat> : MipsEmulatorTestCase
     where T : unmanaged, IBinaryInteger<T>, IUnsignedNumber<T>, IMinMaxValue<T>
     where TFloat : unmanaged, IBinaryInteger<TFloat>, IUnsignedNumber<TFloat>, IMinMaxValue<TFloat>
 {
