@@ -211,13 +211,13 @@ public class Zebugger
         if (enabled)
         {
             // Enable the breakpoint
-            _computer.Memory.Virtual.Read(bp.Address, bp.Swap);
-            _computer.Memory.Virtual.Write(bp.Address, _handler.BreakpointBytes);
+            _computer.Memory.VirtualInstruction.Read(bp.Address, bp.Swap);
+            _computer.Memory.VirtualInstruction.Write(bp.Address, _handler.BreakpointBytes);
         }
         else
         {
             // Disable the breakpoint
-            _computer.Memory.Virtual.Write(bp.Address, bp.Swap);
+            _computer.Memory.VirtualInstruction.Write(bp.Address, bp.Swap);
         }
 
         bp.IsApplied = enabled;

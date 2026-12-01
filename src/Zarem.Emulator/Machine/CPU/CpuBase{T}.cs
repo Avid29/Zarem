@@ -47,7 +47,7 @@ public abstract partial class CpuBase<T> : ICpu
     IRegisterFile ICpu.RegisterFile => RegisterFile;
 
     /// <inheritdoc/>
-    public abstract MemorySystem Memory { get; }
+    public abstract MemorySystemBase Memory { get; }
 
     /// <inheritdoc/>
     public double MeasuredSpeed

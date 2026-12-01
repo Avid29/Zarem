@@ -53,7 +53,7 @@ public class MipsComputer : ComputerBase
     public override IMipsCpu Cpu { get; }
 
     /// <inheritdoc/>
-    public override MemorySystem Memory => Cpu.Memory;
+    public override MemorySystemBase Memory => Cpu.Memory;
 
     /// <inheritdoc/>
     public override IEnumerable<IDevice> Devices => _memoryMapper.Devices;

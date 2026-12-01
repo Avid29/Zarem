@@ -28,7 +28,7 @@ public abstract class RiscVCpu<T> : CpuBase<T>, IRiscVCpu
         Config = config;
         RegisterFile = new();
         Tlb = new RiscVTlb();
-        Memory = new MemorySystem(bus, Tlb);
+        Memory = new VonNeumannMemorySystem(bus, Tlb);
     }
 
     /// <inheritdoc/>
@@ -52,7 +52,7 @@ public abstract class RiscVCpu<T> : CpuBase<T>, IRiscVCpu
     public RiscVTlb Tlb { get; }
 
     /// <inheritdoc/>
-    public override MemorySystem Memory { get; }
+    public override MemorySystemBase Memory { get; }
 
     /// <summary>
     /// Gets or sets the value of a general-purpose register on the processor.

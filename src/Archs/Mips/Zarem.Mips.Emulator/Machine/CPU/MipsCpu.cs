@@ -59,7 +59,7 @@ public partial class MipsCpu<T> : CpuBase<T>, IMipsCpu
         CoProcessors[0] = ControlCoProcessor;
         CoProcessors[1] = FloatCoProcessor;
 
-        Memory = new MemorySystem(bus, new MipsAddressTranslator<T>(ControlCoProcessor));
+        Memory = new VonNeumannMemorySystem(bus, new MipsAddressTranslator<T>(ControlCoProcessor));
         ProgramCounter = T.CreateTruncating(BOOT_ADDRESS);
     }
 
@@ -92,7 +92,7 @@ public partial class MipsCpu<T> : CpuBase<T>, IMipsCpu
     /// <summary>
     /// Gets the system memory.
     /// </summary>
-    public override MemorySystem Memory { get; }
+    public override MemorySystemBase Memory { get; }
 
     /// <inheritdoc cref="IMipsCpu.DelaySlot"/>
     public T? DelaySlot { get; protected set; }

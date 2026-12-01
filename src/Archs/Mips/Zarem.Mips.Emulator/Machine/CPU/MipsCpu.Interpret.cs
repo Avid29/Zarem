@@ -76,7 +76,7 @@ public partial class MipsCpu<T>
             if ((_cpu.ProgramCounter & T.CreateTruncating(0b11)) != T.Zero)
                 return MipsTrap.AddressErrorLoad;
 
-            instruction = (MipsInstruction)_cpu.Memory.Read<uint>(ulong.CreateTruncating(_cpu.ProgramCounter));
+            instruction = (MipsInstruction)_cpu.Memory.VirtualInstruction.Read<uint>(ulong.CreateTruncating(_cpu.ProgramCounter));
             return MipsTrap.None;
         }
 

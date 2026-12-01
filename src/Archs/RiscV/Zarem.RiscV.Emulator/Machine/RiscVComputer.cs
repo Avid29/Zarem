@@ -78,7 +78,7 @@ public sealed class RiscVComputer : ComputerBase
     public override IRiscVCpu Cpu { get; }
 
     /// <inheritdoc/>
-    public override MemorySystem Memory => Cpu.Memory;
+    public override MemorySystemBase Memory => Cpu.Memory;
 
     /// <inheritdoc/>
     public override IEnumerable<IDevice> Devices => _memoryMapper.Devices;

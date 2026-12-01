@@ -103,6 +103,6 @@ public sealed partial class RegisterDisplay : UserControl
         if (Session is null)
             return "N/A";
 
-        return $"\"{Session.Emulator.Computer.Memory.Virtual.ReadString(address, Encoding.ASCII, 256)}\"";
+        return $"\"{Session.Emulator.Computer.Memory.VirtualData.ReadString(address, Encoding.ASCII, 256)}\"";
     }
 }

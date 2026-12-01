@@ -45,9 +45,9 @@ public interface ICpu : IDisposable
     IRegisterFile RegisterFile { get; }
 
     /// <summary>
-    /// Gets the <see cref="MemorySystem"/> which handles virtual and physical addressing.
+    /// Gets the <see cref="MemorySystemBase"/> which handles virtual and physical addressing.
     /// </summary>
-    MemorySystem Memory { get; }
+    MemorySystemBase Memory { get; }
 
     /// <summary>
     /// Gets the number of instructions or cycles being executed.

@@ -134,7 +134,7 @@ public unsafe partial class MipsJitCompiler<T> : JitCompiler<T, MipsJitBlock<T>,
         return emitter(context, instruction, pc);
     }
 
-    private MipsInstruction Fetch(T pc) => (MipsInstruction)Cpu.Memory.Read<uint>(ulong.CreateTruncating(pc));
+    private MipsInstruction Fetch(T pc) => (MipsInstruction)Cpu.Memory.VirtualInstruction.Read<uint>(ulong.CreateTruncating(pc));
 
     private bool Shift<TData>(JitBlockContext<T, MipsGpRegister, MipsTrap> context, MipsInstruction inst, OpCode ilOpCode)
         where TData : unmanaged, INumber<TData>

@@ -8,12 +8,22 @@ namespace Zarem.Emulator.Machine.Memory;
 public interface IMemorySystem : IMemoryAccessor
 {
     /// <summary>
-    /// Gets the physical memory <see cref="PhysicalBus"/>.
+    /// Gets the data memory <see cref="PhysicalBus"/>.
     /// </summary>
-    PhysicalBus Physical { get; }
+    PhysicalBus Data { get; }
 
     /// <summary>
-    /// Gets the virtual memory <see cref="IVirtualMemoryAccessor"/>.
+    /// Gets the virtual data memory <see cref="IVirtualMemoryAccessor"/>.
     /// </summary>
-    IVirtualMemoryAccessor Virtual { get; }
+    IVirtualMemoryAccessor VirtualData { get; }
+
+    /// <summary>
+    /// Gets the instruction memory <see cref="PhysicalBus"/>.
+    /// </summary>
+    PhysicalBus Instruction { get; }
+
+    /// <summary>
+    /// Gets the virtual instruction memory <see cref="IVirtualMemoryAccessor"/>.
+    /// </summary>
+    IVirtualMemoryAccessor VirtualInstruction { get; }
 }
