@@ -15,6 +15,7 @@
 
 	<ItemGroup>
 	  <ProjectReference Include="..\..\..\..\src\Systems\N64\Zarem.N64\Zarem.N64.csproj" />
+	  <ProjectReference Include="..\..\..\Archs\Mips\Test.Mips\Test.Mips.csproj" />
 	</ItemGroup>
 
 </Project>

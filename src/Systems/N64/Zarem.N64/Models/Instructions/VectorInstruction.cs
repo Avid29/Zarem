@@ -120,4 +120,14 @@ public unsafe struct VectorInstruction : IInstruction
     /// Casts a <see cref="VectorInstruction"/> to a <see cref="uint"/>.
     /// </summary>
     public static explicit operator uint(VectorInstruction value) => Unsafe.BitCast<VectorInstruction, uint>(value);
+
+    /// <summary>
+    /// Casts an <see cref="MipsInstruction"/> to a <see cref="VectorInstruction"/>.
+    /// </summary>
+    public static implicit operator VectorInstruction(MipsInstruction value) => Unsafe.BitCast<MipsInstruction, VectorInstruction>(value);
+
+    /// <summary>
+    /// Casts a <see cref="VectorInstruction"/> to a <see cref="MipsInstruction"/>.
+    /// </summary>
+    public static implicit operator MipsInstruction(VectorInstruction value) => Unsafe.BitCast<VectorInstruction, MipsInstruction>(value);
 }

@@ -18,7 +18,7 @@ namespace Zarem.N64.Devices.RealitySignalProcessor.CoProcessors;
 /// <summary>
 /// The Vector Unit (VU) for for the N64 <see cref="N64RealitySignalProcessor"/>.
 /// </summary>
-public class VectorCoProcessor<T> : IMipsCoProcessor<T>
+public partial class VectorCoProcessor<T> : IMipsCoProcessor<T>
     where T : unmanaged, IBinaryInteger<T>, IUnsignedNumber<T>
 {
     /// <summary>
