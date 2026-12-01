@@ -33,7 +33,7 @@ public abstract class ComputerBase : IComputer
     public abstract ICpu Cpu { get; }
 
     /// <inheritdoc/>
-    public abstract MemorySystem Memory { get; }
+    public abstract MemorySystemBase Memory { get; }
 
     /// <inheritdoc/>
     IMemorySystem IComputer.Memory => Memory;
@@ -55,7 +55,7 @@ public abstract class ComputerBase : IComputer
         // Setup user space memory
         SetupUserSpaceMapping(module);
 
-        using (Stream busStream = this.Memory.Virtual.AsStream())
+        using (Stream busStream = this.Memory.VirtualData.AsStream())
         {
             foreach (var section in module.Sections.Values)
             {

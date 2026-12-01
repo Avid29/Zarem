@@ -96,7 +96,7 @@ public unsafe partial class RiscVJitCompiler<T, TFloat> : JitCompiler<T, RiscVJi
 
     private RiscVInstruction Fetch(T pc, out RiscVInstruction decompressed)
     {
-        var inst = (RiscVInstruction)Cpu.Memory.Read<uint>(ulong.CreateTruncating(pc));
+        var inst = (RiscVInstruction)Cpu.Memory.VirtualInstruction.Read<uint>(ulong.CreateTruncating(pc));
         decompressed = inst;
 
         if (inst.IsCompressed)

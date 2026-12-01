@@ -29,13 +29,13 @@ public abstract partial class JitCompiler<T>
         Type[] readWritetypes = [typeof(byte), typeof(sbyte), typeof(short), typeof(ushort), typeof(int), typeof(uint)];
         foreach (var type in readWritetypes)
         {
-            TryReadMethods[type] = typeof(MemorySystem)
+            TryReadMethods[type] = typeof(HarvardMemorySystem)
                 .GetMethods()
-                .First(m => m.Name == nameof(MemorySystem.TryRead) && m.IsGenericMethod && m.GetParameters().Length is 2)
+                .First(m => m.Name == nameof(HarvardMemorySystem.TryRead) && m.IsGenericMethod && m.GetParameters().Length is 2)
                 .MakeGenericMethod(type);
-            TryWriteMethods[type] = typeof(MemorySystem)
+            TryWriteMethods[type] = typeof(HarvardMemorySystem)
                 .GetMethods()
-                .First(m => m.Name == nameof(MemorySystem.TryWrite) && m.IsGenericMethod && m.GetParameters().Length is 2)
+                .First(m => m.Name == nameof(HarvardMemorySystem.TryWrite) && m.IsGenericMethod && m.GetParameters().Length is 2)
                 .MakeGenericMethod(type);
         }
     }

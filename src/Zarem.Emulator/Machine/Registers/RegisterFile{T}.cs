@@ -55,8 +55,8 @@ public unsafe class RegisterFile<T> : IRegisterFile<T>, IDisposable
     /// <inheritdoc/>
      ulong IRegisterFile.this[int register]
     {
-        get => throw new NotImplementedException(),
-        set => throw new NotImplementedException(),
+        get => throw new NotImplementedException();
+        set => throw new NotImplementedException();
     }
 
     /// <inheritdoc/>

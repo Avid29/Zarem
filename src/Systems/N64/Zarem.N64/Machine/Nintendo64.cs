@@ -22,7 +22,7 @@ public class Nintendo64 : MipsComputer
     public Nintendo64(N64EmulatorConfig config) : base(config, false)
     {
         _cartridgeSlot = new N64CartridgeSlot();
-        RealityCoProcessor = new RealityCoProcessor(Memory.Physical, Config.ExecutionMode);
+        RealityCoProcessor = new RealityCoProcessor(Memory.Data, Config.ExecutionMode);
 
         RemapDevices();
     }

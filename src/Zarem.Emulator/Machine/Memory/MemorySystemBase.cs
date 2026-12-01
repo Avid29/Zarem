@@ -10,59 +10,63 @@ namespace Zarem.Emulator.Machine.Memory;
 /// <summary>
 /// A class for a system handling physical and virtual memory in an <see cref="IComputer"/>.
 /// </summary>
-public sealed class MemorySystem : IMemorySystem
+public abstract class MemorySystemBase : IMemorySystem
 {
     /// <summary>
-    /// Initializes a new instance of the <see cref="MemorySystem"/> class.
+    /// Initializes a new instance of the <see cref="HarvardMemorySystem"/> class.
     /// </summary>
-    public MemorySystem(PhysicalBus physical, IAddressTranslator translator)
+    public MemorySystemBase()
     {
-        Physical = physical;
-        Virtual = new VirtualMemorySystem(physical, translator);
     }
 
     /// <inheritdoc/>
-    public PhysicalBus Physical { get; }
+    public abstract PhysicalBus Data { get; }
 
     /// <inheritdoc/>
-    public IVirtualMemoryAccessor Virtual { get; }
+    public abstract IVirtualMemoryAccessor VirtualData { get; }
+
+    /// <inheritdoc/>
+    public abstract PhysicalBus Instruction { get; }
+
+    /// <inheritdoc/>
+    public abstract IVirtualMemoryAccessor VirtualInstruction { get; }
 
     /// <inheritdoc/>
     public MemoryAccessResult TryRead<T>(ulong address, out T value)
         where T : unmanaged, IBinaryNumber<T>
-        => Virtual.TryRead(address, out value);
+        => VirtualData.TryRead(address, out value);
 
     /// <inheritdoc/>
     public T Read<T>(ulong address)
         where T : unmanaged, IBinaryNumber<T>
-        => Virtual.Read<T>(address);
+        => VirtualData.Read<T>(address);
 
     /// <inheritdoc/>
     public MemoryAccessResult TryRead(ulong address, Span<byte> buffer)
-        => Virtual.TryRead(address, buffer);
+        => VirtualData.TryRead(address, buffer);
 
     /// <inheritdoc/>
     public void Read(ulong address, Span<byte> buffer)
-        => Virtual.Read(address, buffer);
+        => VirtualData.Read(address, buffer);
 
     /// <inheritdoc/>
     public MemoryAccessResult TryWrite<T>(ulong address, T value)
         where T : unmanaged, IBinaryNumber<T>
-        => Virtual.TryWrite(address, value);
+        => VirtualData.TryWrite(address, value);
 
     /// <inheritdoc/>
     public void Write<T>(ulong address, T value)
         where T : unmanaged, IBinaryNumber<T>
-        => Virtual.Write(address, value);
+        => VirtualData.Write(address, value);
 
     /// <inheritdoc/>
     public MemoryAccessResult TryWrite(ulong address, ReadOnlySpan<byte> buffer)
-        => Virtual.TryWrite(address, buffer);
+        => VirtualData.TryWrite(address, buffer);
 
     /// <inheritdoc/>
     public void Write(ulong address, ReadOnlySpan<byte> buffer)
-        => Virtual.Write(address, buffer);
+        => VirtualData.Write(address, buffer);
 
     /// <inheritdoc/>
-    public Stream AsStream() => Virtual.AsStream();
+    public Stream AsStream() => VirtualData.AsStream();
 }
