@@ -1,6 +1,7 @@
 ﻿// Avishai Dernis 2025
 
 using CommunityToolkit.Diagnostics;
+using System.Linq;
 using System.Numerics;
 using Zarem.Emulator.Config.Enums;
 using Zarem.Emulator.Machine.CoProcessors;
@@ -9,10 +10,10 @@ using Zarem.Emulator.Machine.Memory;
 using Zarem.Mips.Emulator.Config;
 using Zarem.Mips.Emulator.Machine.CoProcessors;
 using Zarem.Mips.Emulator.Machine.CoProcessors.Control;
-using Zarem.Mips.Emulator.Machine.CoProcessors.FloatingPoint;
 using Zarem.Mips.Emulator.Machine.CPU;
 using Zarem.Mips.Emulator.Machine.Enums;
 using Zarem.Mips.Emulator.Machine.Memory;
+using Zarem.Mips.Emulator.Machine.Profiles;
 using Zarem.Mips.Emulator.Machine.Registers;
 using Zarem.Mips.Emulator.TrapHandlers;
 using Zarem.Mips.Models.Instructions;
@@ -36,31 +37,30 @@ public partial class MipsCpu<T> : CpuBase<T>, IMipsCpu
     /// <summary>
     /// Initializes a new instance of the <see cref="MipsCpu{T}"/> class.
     /// </summary>
-    public MipsCpu(MipsEmulatorConfig config, PhysicalBus bus)
+    public MipsCpu(MipsSystemProfile profile)
     {
-        Config = config;
-        RegisterFile = new(config.VersionInfo);
+        Config = profile.Config;
+        RegisterFile = profile.CreateRegisterFile<T>();
 
         Executor = Config.ExecutionMode switch
         {
             ExecutionMode.Interpret => new MipsInterpretedExecutor(this),
-            ExecutionMode.JustInTime => new MipsJitExecutor(this, bus),
+            ExecutionMode.JustInTime => new MipsJitExecutor(this, profile.FetchBus),
             _ => ThrowHelper.ThrowArgumentException<IExecutor<MipsInstruction, MipsTrap>>(),
         };
 
-        var coProcessorCount = config.VersionInfo.Generation is < MipsGeneration.MipsIII ? 3 : 2;
-        CoProcessors = new IMipsCoProcessor<T>[coProcessorCount];
+        CoProcessors = profile.CreateCoProcessors(this);
+        var maxCoProcessorCount = Config.VersionInfo.Generation is < MipsGeneration.MipsIII ? 4 : 3;
+        Guard.IsLessThanOrEqualTo(CoProcessors.Length, maxCoProcessorCount);
 
-        ControlCoProcessor = new(this);
-        FloatCoProcessor = config.VersionInfo.Generation is >= MipsGeneration.MipsIII
-            ? new FloatCoProcessor<T, ulong>(this)
-            : new FloatCoProcessor<T, uint>(this);
+        // Get the control coprocessor
+        ControlCoProcessor = CoProcessors.OfType<ControlCoProcessor<T>>().FirstOrDefault() ?? ThrowHelper.ThrowArgumentException<ControlCoProcessor<T>>();
 
-        CoProcessors[0] = ControlCoProcessor;
-        CoProcessors[1] = FloatCoProcessor;
+        // Create the memory system
+        Memory = new VonNeumannMemorySystem(profile.Bus, new MipsAddressTranslator<T>(ControlCoProcessor));
 
-        Memory = new VonNeumannMemorySystem(bus, new MipsAddressTranslator<T>(ControlCoProcessor));
-        ProgramCounter = T.CreateTruncating(BOOT_ADDRESS);
+        // Set the program counter to the boot address
+        ProgramCounter = T.CreateTruncating(profile.BootAddress);
     }
 
     /// <summary>
@@ -84,10 +84,7 @@ public partial class MipsCpu<T> : CpuBase<T>, IMipsCpu
     public ControlCoProcessor<T> ControlCoProcessor { get; }
 
     /// <inheritdoc/>
-    public IFloatCoProcessor<T>? FloatCoProcessor { get; }
-
-    /// <inheritdoc/>
-    public IMipsCoProcessor<T>[] CoProcessors { get; }
+    public IMipsCoProcessor<T>[] CoProcessors { get; init; }
 
     /// <summary>
     /// Gets the system memory.
@@ -122,8 +119,6 @@ public partial class MipsCpu<T> : CpuBase<T>, IMipsCpu
     IControlCoProcessor? IMipsCpu.ControlCoProcessor => ControlCoProcessor;
 
     ICoProcessor[] IMipsCpu.CoProcessors => CoProcessors;
-
-    IFloatCoProcessor? IMipsCpu.FloatCoProcessor => FloatCoProcessor;
 
     /// <inheritdoc/>
     protected override long ExecutionLoop()

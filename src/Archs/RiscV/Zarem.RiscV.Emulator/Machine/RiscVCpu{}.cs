@@ -7,6 +7,7 @@ using Zarem.Emulator.Machine.Registers;
 using Zarem.Models.Enums;
 using Zarem.RiscV.Emulator.Config;
 using Zarem.RiscV.Emulator.Machine.Enums;
+using Zarem.RiscV.Emulator.Machine.Profiles;
 using Zarem.RiscV.Emulator.Machine.Registers;
 using Zarem.RiscV.Emulator.TrapHandlers;
 using Zarem.RiscV.Models.Instructions;
@@ -23,12 +24,12 @@ public abstract class RiscVCpu<T> : CpuBase<T>, IRiscVCpu
     /// <summary>
     /// Initializes a new instance of the <see cref="RiscVCpu{T, TFloat}"/> class.
     /// </summary>
-    public RiscVCpu(RiscVEmulatorConfig config, PhysicalBus bus)
+    public RiscVCpu(RiscVSystemProfile profile)
     {
-        Config = config;
+        Config = profile.Config;
         RegisterFile = new();
         Tlb = new RiscVTlb();
-        Memory = new VonNeumannMemorySystem(bus, Tlb);
+        Memory = new VonNeumannMemorySystem(profile.Bus, Tlb);
     }
 
     /// <inheritdoc/>

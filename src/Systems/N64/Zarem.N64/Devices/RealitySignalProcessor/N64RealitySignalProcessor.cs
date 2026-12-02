@@ -27,7 +27,7 @@ public partial class N64RealitySignalProcessor : N64DmaDeviceBase
     private const ulong RegisterOffset = 0x4_0000;
     private const ulong RegisterSize = 0x20;
 
-    private readonly MipsCpu<uint> _cpu;
+    //private readonly MipsCpu<uint> _cpu;
     private readonly RspMemory _dMem;
     private readonly RspMemory _iMem;
     private readonly FlatMemoryStore _regs;
@@ -41,12 +41,7 @@ public partial class N64RealitySignalProcessor : N64DmaDeviceBase
         _iMem = new(InstructionMemorySize, false);
         _regs = new(RegisterSize);
 
-        // Setup RSP CPU with tight data and instruction memory
-        var memoryMapper = new MemoryMapper();
-        memoryMapper.MapDevice(0x0, _dMem);
-        memoryMapper.MapDevice(InstructionMemoryOffset, _iMem);
-        var childBus = new PhysicalBus(memoryMapper, Endianness.Big);
-        _cpu = new MipsCpu<uint>(new MipsEmulatorConfig(MipsVersionInfo.Parse("MipsIII"), mode), childBus);
+        // TODO: Setup the RSP CPU with the appropriate configuration and memory mappings
 
         // Initialize SP_STATUS_REG (Offset 0x10 in the register block) as halted (bit 0 set)
         // This is done with command 0x2 (set halt)

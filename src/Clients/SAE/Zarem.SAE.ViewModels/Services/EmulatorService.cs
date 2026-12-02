@@ -8,6 +8,7 @@ using Zarem.Emulator.Models.Enums;
 using Zarem.Mips.Services;
 using Zarem.N64.Config;
 using Zarem.N64.Machine;
+using Zarem.N64.Machine.Profiles;
 using Zarem.Services;
 using Zarem.Services.Files;
 using Zarem.Services.Popup;
@@ -92,7 +93,8 @@ public class EmulatorService : IEmulatorService
         }
 
         var config = new N64EmulatorConfig(biosRomPath, ExecutionMode.Interpret);
-        _n64 = new Nintendo64(config);
+        var profile = new N64SystemProfile(config);
+        _n64 = new Nintendo64(profile);
         _n64.InsertCartridge(cartridgeRomPath);
         _emulator = new Zaremulator(_n64);
 

@@ -28,9 +28,9 @@ public unsafe partial class FloatCoProcessor<T, TFloat> : IFloatCoProcessor<T>, 
     /// <summary>
     /// Initializes a new instance of the <see cref="FloatCoProcessor{T, TFloat}"/> class.
     /// </summary>
-    public FloatCoProcessor(MipsCpu<T> cpu)
+    public FloatCoProcessor(MipsCpu<T> cpu, ControlCoProcessor<T> c0)
     {
-        _co0 = cpu.ControlCoProcessor;
+        _co0 = c0;
         RegisterFile = new(32);
         ControlRegisterFile = new();
 

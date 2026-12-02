@@ -6,6 +6,7 @@ using Zarem.Descriptors;
 using Zarem.Emulator.Machine;
 using Zarem.RiscV.Emulator.Config;
 using Zarem.RiscV.Emulator.Machine;
+using Zarem.RiscV.Emulator.Machine.Profiles;
 
 namespace Zarem.RiscV;
 
@@ -29,6 +30,7 @@ public class RiscVComputerDescriptor : IComputerDescriptor
         if (config is not RiscVEmulatorConfig mipsConfig)
             return null;
 
-        return new RiscVComputer(mipsConfig);
+        var profile = new RiscVSystemProfile(mipsConfig);
+        return new RiscVComputer(profile);
     }
 }

@@ -42,9 +42,4 @@ public interface IMipsCpu : ICpu<IMipsCpu, MipsInstruction, MipsTrap>
     /// Gets the control coprocessor for the MIPS CPU.
     /// </summary>
     IControlCoProcessor? ControlCoProcessor { get; }
-
-    /// <summary>
-    /// Gets the floating-point coprocessor for the MIPS CPU.
-    /// </summary>
-    IFloatCoProcessor? FloatCoProcessor { get; }
 }

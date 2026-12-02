@@ -1,9 +1,8 @@
 ﻿// Avishai Dernis 2026
 
 using System.Numerics;
-using Zarem.Emulator.Machine.Memory;
 using Zarem.Emulator.Machine.Registers;
-using Zarem.RiscV.Emulator.Config;
+using Zarem.RiscV.Emulator.Machine.Profiles;
 
 namespace Zarem.RiscV.Emulator.Machine;
 
@@ -19,7 +18,7 @@ public abstract class RiscVCpu<T, TFloat> : RiscVCpu<T>
     /// <summary>
     /// Initializes a new instance of the <see cref="RiscVCpu{T, TFloat}"/> class.
     /// </summary>
-    public RiscVCpu(RiscVEmulatorConfig config, PhysicalBus bus) : base(config, bus)
+    public RiscVCpu(RiscVSystemProfile profile) : base(profile)
     {
         FloatRegisterFile = new FormattedRegisterFile<TFloat>(FloatRegisterCount);
     }

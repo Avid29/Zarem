@@ -9,6 +9,7 @@ using Zarem.Emulator.Devices.Interfaces;
 using Zarem.Emulator.Events;
 using Zarem.Emulator.Machine.CPU;
 using Zarem.Emulator.Machine.Memory;
+using Zarem.Emulator.Machine.Profiles;
 using Zarem.Models;
 
 namespace Zarem.Emulator.Machine;
@@ -23,6 +24,13 @@ public abstract class ComputerBase : IComputer
 
     /// <inheritdoc/>
     public event EventHandler? ShutdownRequested;
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ComputerBase"/> class.
+    /// </summary>
+    public ComputerBase(SystemProfileBase profile)
+    {
+    }
 
     /// <summary>
     /// Gets the emulation configuration to follow for computing.
@@ -86,11 +94,6 @@ public abstract class ComputerBase : IComputer
 
     /// <inheritdoc/>
     public virtual void Run(CancellationToken ct) => Cpu.Run(ct);
-
-    /// <summary>
-    /// Maps the devices in the memory bus.
-    /// </summary>
-    protected abstract void MapDevices(MemoryMapper mapper);
 
     /// <inheritdoc/>
     protected virtual void OnTrap(BreakpointHitEventArgs e) => BreakpointHit?.Invoke(this, e);

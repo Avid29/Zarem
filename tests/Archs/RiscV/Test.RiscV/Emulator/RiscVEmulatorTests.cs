@@ -10,6 +10,7 @@ using Zarem.RiscV.Assembler.Models.Tables;
 using Zarem.RiscV.Emulator.Interpret;
 using Zarem.RiscV.Emulator.JIT;
 using Zarem.RiscV.Emulator.Machine;
+using Zarem.RiscV.Emulator.Machine.Profiles;
 using Zarem.RiscV.Models.Instructions;
 using Zarem.RiscV.Models.Instructions.Enums.Registers;
 
@@ -93,7 +94,7 @@ public partial class RiscVEmulatorTests
 
         // TODO: Psuedo instruction support
         var instruction = parsed[0];
-        var computer = new RiscVComputer(config);
+        var computer = new RiscVComputer(new RiscVSystemProfile(config));
         var cpu = (RiscVCpu<T>)computer.Cpu;
 
         // Initialize the register file with the provided values
