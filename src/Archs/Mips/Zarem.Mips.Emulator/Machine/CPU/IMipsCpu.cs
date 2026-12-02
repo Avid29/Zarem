@@ -36,10 +36,10 @@ public interface IMipsCpu : ICpu<IMipsCpu, MipsInstruction, MipsTrap>
     /// <summary>
     /// Gets an array of coprocessors for the MIPS CPU.
     /// </summary>
-    ICoProcessor[] CoProcessors { get; }
+    ICoProcessor?[] CoProcessors { get; }
 
     /// <summary>
     /// Gets the control coprocessor for the MIPS CPU.
     /// </summary>
-    IControlCoProcessor? ControlCoProcessor { get; }
+    IControlCoProcessor ControlCoProcessor { get; }
 }

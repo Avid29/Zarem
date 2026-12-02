@@ -22,7 +22,7 @@ namespace Zarem.Mips.Emulator.Machine.Profiles;
 /// <summary>
 /// An interface for constructing a MIPS CPU.
 /// </summary>
-public class MipsSystemProfile : SystemProfileBase<MipsComputer, IMipsCpu>
+public class MipsSystemProfile : SystemProfileBase<IMipsCpu>
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="MipsSystemProfile"/> class.
@@ -47,7 +47,7 @@ public class MipsSystemProfile : SystemProfileBase<MipsComputer, IMipsCpu>
         => Endianness.Big;
 
     /// <inheritdoc/>
-    public override IMipsCpu CreateCpu(MipsComputer computer)
+    public override IMipsCpu CreateCpu()
     {
         return Config.VersionInfo.Is64Bit
             ? new MipsCpu<ulong>(this)
@@ -71,11 +71,9 @@ public class MipsSystemProfile : SystemProfileBase<MipsComputer, IMipsCpu>
         => new(Config.VersionInfo);
 
     /// <summary>
-    /// Creates a new 
+    /// Initializes the co-processors for the CPU.
     /// </summary>
-    /// <param name="cpu"></param>
-    /// <returns></returns>
-    public virtual IMipsCoProcessor<T>[] CreateCoProcessors<T>(MipsCpu<T> cpu)
+    public virtual IMipsCoProcessor<T>?[] CreateCoProcessors<T>(MipsCpu<T> cpu)
         where T : unmanaged, IBinaryInteger<T>, IUnsignedNumber<T>
     {
         var c0 = new ControlCoProcessor<T>(cpu);

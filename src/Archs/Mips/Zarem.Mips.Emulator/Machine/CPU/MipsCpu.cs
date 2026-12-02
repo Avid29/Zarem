@@ -84,7 +84,7 @@ public partial class MipsCpu<T> : CpuBase<T>, IMipsCpu
     public ControlCoProcessor<T> ControlCoProcessor { get; }
 
     /// <inheritdoc/>
-    public IMipsCoProcessor<T>[] CoProcessors { get; init; }
+    public IMipsCoProcessor<T>?[] CoProcessors { get; init; }
 
     /// <summary>
     /// Gets the system memory.
@@ -116,9 +116,9 @@ public partial class MipsCpu<T> : CpuBase<T>, IMipsCpu
         set => RegisterFile[(int)reg] = T.CreateTruncating(value);
     }
 
-    IControlCoProcessor? IMipsCpu.ControlCoProcessor => ControlCoProcessor;
+    IControlCoProcessor IMipsCpu.ControlCoProcessor => ControlCoProcessor;
 
-    ICoProcessor[] IMipsCpu.CoProcessors => CoProcessors;
+    ICoProcessor?[] IMipsCpu.CoProcessors => CoProcessors;
 
     /// <inheritdoc/>
     protected override long ExecutionLoop()
