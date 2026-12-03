@@ -21,7 +21,7 @@ namespace Zarem.RiscV.Emulator.Machine.Profiles;
 /// <summary>
 /// An interface for constructing a RISC-V CPU.
 /// </summary>
-public class RiscVSystemProfile : SystemProfileBase<RiscVComputer, IRiscVCpu>
+public class RiscVSystemProfile : SystemProfileBase<IRiscVCpu>
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="RiscVSystemProfile"/> class.
@@ -43,7 +43,7 @@ public class RiscVSystemProfile : SystemProfileBase<RiscVComputer, IRiscVCpu>
         => Endianness.Little;
 
     /// <inheritdoc/>
-    public override IRiscVCpu CreateCpu(RiscVComputer computer)
+    public override IRiscVCpu CreateCpu()
     {
         // Determine gpr size
         var gprType = Config.VersionInfo.Base switch

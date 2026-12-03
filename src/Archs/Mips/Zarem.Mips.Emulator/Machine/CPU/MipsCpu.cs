@@ -57,7 +57,7 @@ public partial class MipsCpu<T> : CpuBase<T>, IMipsCpu
         ControlCoProcessor = CoProcessors.OfType<ControlCoProcessor<T>>().FirstOrDefault() ?? ThrowHelper.ThrowArgumentException<ControlCoProcessor<T>>();
 
         // Create the memory system
-        Memory = new VonNeumannMemorySystem(profile.Bus, new MipsAddressTranslator<T>(ControlCoProcessor));
+        Memory = profile.CreateMemorySystem(this);
 
         // Set the program counter to the boot address
         ProgramCounter = T.CreateTruncating(profile.BootAddress);

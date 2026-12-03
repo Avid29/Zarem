@@ -25,7 +25,7 @@ public class MipsComputer : ComputerBase
     public MipsComputer(MipsSystemProfile profile) : base(profile)
     {
         // Construct the CPU
-        Cpu = profile.CreateCpu(this);
+        Cpu = profile.CreateCpu();
         Cpu.ShutdownRequested += Processor_ShutdownRequested;
 
         // Map the system devices

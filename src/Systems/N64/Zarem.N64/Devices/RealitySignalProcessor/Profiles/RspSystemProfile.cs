@@ -65,4 +65,11 @@ public class RspSystemProfile : MipsSystemProfile
 
         return mapper.Devices.Union(fetchMap.Devices);
     }
+
+    /// <inheritdoc/>
+    public override MemorySystemBase CreateMemorySystem<T>(MipsCpu<T> cpu)
+    {
+        var translator = new RspAddressTranslator<T>();
+        return new HarvardMemorySystem(Bus, FetchBus, translator, translator);
+    }
 }

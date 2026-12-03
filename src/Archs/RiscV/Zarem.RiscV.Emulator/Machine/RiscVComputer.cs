@@ -21,7 +21,7 @@ public sealed class RiscVComputer : ComputerBase
     public RiscVComputer(RiscVSystemProfile profile) : base(profile)
     {
         // Construct the CPU
-        Cpu = profile.CreateCpu(this);
+        Cpu = profile.CreateCpu();
         Cpu.ShutdownRequested += Processor_ShutdownRequested;
 
         // Map the system devices

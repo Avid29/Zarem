@@ -13,6 +13,7 @@ using Zarem.Mips.Emulator.Machine.CoProcessors;
 using Zarem.Mips.Emulator.Machine.CoProcessors.Control;
 using Zarem.Mips.Emulator.Machine.CoProcessors.FloatingPoint;
 using Zarem.Mips.Emulator.Machine.CPU;
+using Zarem.Mips.Emulator.Machine.Memory;
 using Zarem.Mips.Emulator.Machine.Registers;
 using Zarem.Mips.Models.Versioning.Enums;
 using Zarem.Models.Enums;
@@ -84,4 +85,10 @@ public class MipsSystemProfile : SystemProfileBase<IMipsCpu>
         return [c0, fpu];
     }
 
+    /// <summary>
+    /// Initializes the <see cref="MemorySystemBase"/> for the CPU.
+    /// </summary>
+    public virtual MemorySystemBase CreateMemorySystem<T>(MipsCpu<T> cpu)
+        where T : unmanaged, IBinaryInteger<T>, IUnsignedNumber<T>
+        => new VonNeumannMemorySystem(Bus, new MipsAddressTranslator<T>(cpu.ControlCoProcessor));
 }

@@ -10,12 +10,12 @@ public sealed class HarvardMemorySystem : MemorySystemBase
     /// <summary>
     /// Initializes a new instance of the <see cref="HarvardMemorySystem"/> class.
     /// </summary>
-    public HarvardMemorySystem(PhysicalBus dataBus, PhysicalBus instructionBus, IAddressTranslator translator)
+    public HarvardMemorySystem(PhysicalBus dataBus, PhysicalBus instructionBus, IAddressTranslator dTranslator, IAddressTranslator iTranslator)
     {
         Data = dataBus;
         Instruction = instructionBus;
-        VirtualData = new VirtualMemorySystem(Data, translator);
-        VirtualInstruction = new VirtualMemorySystem(Instruction, translator);
+        VirtualData = new VirtualMemorySystem(Data, dTranslator);
+        VirtualInstruction = new VirtualMemorySystem(Instruction, iTranslator);
     }
 
     /// <inheritdoc/>
