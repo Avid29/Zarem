@@ -1,7 +1,9 @@
 ﻿// Avishai Dernis 2026
 
+using System.Linq;
 using Zarem.Emulator.Machine.CPU;
 using Zarem.Emulator.TrapHandlers.Interfaces;
+using Zarem.Mips.Emulator.Machine.CoProcessors.FloatingPoint;
 using Zarem.Mips.Emulator.Machine.CPU;
 using Zarem.Mips.Emulator.Machine.Enums;
 using Zarem.Mips.Models.Instructions.Enums.Registers;
@@ -44,10 +46,10 @@ public readonly struct MipsTrapContext : ITrapContext
     public ulong Argument2 => Cpu[MipsGpRegister.Argument2];
 
     /// <inheritdoc/>
-    public float FloatArgument0 => Cpu.FloatCoProcessor?.Singles[(int)MipsFloatRegister.F12] ?? float.NaN;
+    public float FloatArgument0 => FloatCoProcessor?.Singles[(int)MipsFloatRegister.F12] ?? float.NaN;
 
     /// <inheritdoc/>
-    public double DoubleArgument0 => Cpu.FloatCoProcessor?.Doubles[(int)MipsFloatRegister.F12] ?? float.NaN;
+    public double DoubleArgument0 => FloatCoProcessor?.Doubles[(int)MipsFloatRegister.F12] ?? float.NaN;
 
     /// <inheritdoc/>
     public ulong Result0
@@ -66,14 +68,16 @@ public readonly struct MipsTrapContext : ITrapContext
     /// <inheritdoc/>
     public float FloatResult0
     {
-        get => Cpu.FloatCoProcessor?.Singles[(int)MipsFloatRegister.F0] ?? float.NaN;
-        set => Cpu.FloatCoProcessor?.Singles[(int)MipsFloatRegister.F0] = value;
+        get => FloatCoProcessor?.Singles[(int)MipsFloatRegister.F0] ?? float.NaN;
+        set => FloatCoProcessor?.Singles[(int)MipsFloatRegister.F0] = value;
     }
 
     /// <inheritdoc/>
     public double DoubleResult0
     {
-        get => Cpu.FloatCoProcessor?.Doubles[(int)MipsFloatRegister.F0] ?? float.NaN;
-        set => Cpu.FloatCoProcessor?.Doubles[(int)MipsFloatRegister.F0] = value;
+        get => FloatCoProcessor?.Doubles[(int)MipsFloatRegister.F0] ?? float.NaN;
+        set => FloatCoProcessor?.Doubles[(int)MipsFloatRegister.F0] = value;
     }
+
+    private IFloatCoProcessor? FloatCoProcessor => Cpu.CoProcessors.OfType<IFloatCoProcessor>().FirstOrDefault();
 }

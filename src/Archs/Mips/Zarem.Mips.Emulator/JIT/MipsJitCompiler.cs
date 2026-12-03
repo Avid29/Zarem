@@ -654,6 +654,12 @@ public unsafe partial class MipsJitCompiler<T> : JitCompiler<T, MipsJitBlock<T>,
         };
 
         var coProc = Cpu.CoProcessors[coProcIndex];
+        if (coProc is null)
+        {
+            EmitTrapRet(context, MipsTrap.CoprocessorUnusable, pc);
+            return false;
+        }
+
         return coProc.Executor.CompileInstruction(context, inst, pc);
     }
 

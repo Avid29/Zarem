@@ -10,6 +10,7 @@ using Zarem.Emulator.Models;
 using Zarem.RiscV.Emulator.Config;
 using Zarem.RiscV.Emulator.Machine;
 using Zarem.RiscV.Emulator.Machine.Enums;
+using Zarem.RiscV.Emulator.Machine.Profiles;
 using Zarem.RiscV.Models.Instructions;
 using Zarem.RiscV.Models.Instructions.Enums.Operations;
 using Zarem.RiscV.Models.Versioning.Enums;
@@ -28,9 +29,9 @@ public class RiscVInterpretCpu<T, TFloat> : RiscVCpu<T, TFloat>, IInterpretedCpu
     /// <summary>
     /// Initializes a new instance of the <see cref="RiscVCpu{T}"/> class.
     /// </summary>
-    public RiscVInterpretCpu(RiscVEmulatorConfig config, PhysicalBus bus) : base(config, bus)
+    public RiscVInterpretCpu(RiscVSystemProfile profile) : base(profile)
     {
-        _instructionServiceTable = config.VersionInfo.Base switch
+        _instructionServiceTable = profile.Config.VersionInfo.Base switch
         {
             RiscVBaseVersion.RV32 => new RiscVInstructionServiceTable<T, TFloat, int>(this),
             RiscVBaseVersion.RV64 => new RiscVInstructionServiceTable<T, TFloat, long>(this),

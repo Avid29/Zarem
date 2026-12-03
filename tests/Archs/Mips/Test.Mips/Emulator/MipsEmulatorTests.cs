@@ -1,5 +1,6 @@
 ﻿// Avishai Dernis 2026
 
+using System.Linq;
 using System.Numerics;
 using Zarem.Assembler;
 using Zarem.Assembler.Tokenization;
@@ -9,6 +10,7 @@ using Zarem.Mips.Assembler.Models.Tables;
 using Zarem.Mips.Emulator.Machine;
 using Zarem.Mips.Emulator.Machine.CoProcessors.FloatingPoint;
 using Zarem.Mips.Emulator.Machine.Enums;
+using Zarem.Mips.Emulator.Machine.Profiles;
 using Zarem.Mips.Models.Instructions;
 
 namespace Test.Mips.Emulator;
@@ -125,7 +127,8 @@ public partial class MipsEmulatorTests
         var instruction = ParseInstruction(@case);
 
         // Initialize computer, CPU, and test environment state
-        var computer = new MipsComputer(config);
+        var profile = new MipsSystemProfile(config);
+        var computer = new MipsComputer(profile);
         var cpu = (MipsCpu<T>)computer.Cpu;
         InitializeState(@case, computer, cpu);
 
@@ -165,7 +168,7 @@ public partial class MipsEmulatorTests
             cpu[reg] = value;
 
         // Initialize floating-point registers
-        if (cpu.FloatCoProcessor is FloatCoProcessor<T, TFloat> floatProc)
+        if (cpu.CoProcessors.OfType<IFloatCoProcessor>().FirstOrDefault() is FloatCoProcessor<T, TFloat> floatProc)
         {
             foreach (var (reg, value) in @case.FPRInitialization)
             {
@@ -218,16 +221,19 @@ public partial class MipsEmulatorTests
             Assert.AreSequenceEqual(expectedMemory.Data, buffer);
         }
 
-        // Verify Floating-Point Word Writeback
-        if (@case.ExpectedWordFloatWriteBack is { } expectedFloatWord)
+        if (cpu.CoProcessors.OfType<IFloatCoProcessor>().FirstOrDefault() is FloatCoProcessor<T, TFloat> floatProc)
         {
-            Assert.AreEqual(expectedFloatWord.Value, computer.Cpu.FloatCoProcessor?.Words[(int)expectedFloatWord.Register]);
-        }
+            // Verify Floating-Point Word Writeback
+            if (@case.ExpectedWordFloatWriteBack is { } expectedFloatWord)
+            {
+                Assert.AreEqual(expectedFloatWord.Value, floatProc.Words[(int)expectedFloatWord.Register]);
+            }
 
-        // Verify Floating-Point Long Writeback
-        if (@case.ExpectedLongFloatWriteBack is { } expectedFloatLong)
-        {
-            Assert.AreEqual(expectedFloatLong.Value, computer.Cpu.FloatCoProcessor?.Longs[(int)expectedFloatLong.Register]);
+            // Verify Floating-Point Long Writeback
+            if (@case.ExpectedLongFloatWriteBack is { } expectedFloatLong)
+            {
+                Assert.AreEqual(expectedFloatLong.Value, floatProc.Longs[(int)expectedFloatLong.Register]);
+            }
         }
 
         // Verify Program Counter (PC) and delay slots

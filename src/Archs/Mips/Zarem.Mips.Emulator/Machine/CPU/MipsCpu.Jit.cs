@@ -29,14 +29,14 @@ public partial class MipsCpu<T>
         /// <summary>
         /// Initializes a new instance of the <see cref="MipsJitExecutor"/> class.
         /// </summary>
-        public MipsJitExecutor(MipsCpu<T> cpu, PhysicalBus bus)
+        public MipsJitExecutor(MipsCpu<T> cpu, PhysicalBus fetchBus)
         {
             _cpu = cpu;
 
             _blockCache = new();
             JitCompiler = new MipsJitCompiler<T>(cpu);
 
-            bus.AddressWritten += OnAddressWritten;
+            fetchBus.AddressWritten += OnAddressWritten;
         }
 
         /// <inheritdoc/>

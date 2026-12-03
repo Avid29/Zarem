@@ -6,6 +6,7 @@ using Zarem.Descriptors;
 using Zarem.Emulator.Machine;
 using Zarem.Mips.Emulator.Config;
 using Zarem.Mips.Emulator.Machine;
+using Zarem.Mips.Emulator.Machine.Profiles;
 
 namespace Zarem.Mips;
 
@@ -29,6 +30,7 @@ public class MipsComputerDescriptor : IComputerDescriptor
         if (config is not MipsEmulatorConfig mipsConfig)
             return null;
 
-        return new MipsComputer(mipsConfig);
+        var profile = new MipsSystemProfile(mipsConfig);
+        return new MipsComputer(profile);
     }
 }

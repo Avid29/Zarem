@@ -483,6 +483,12 @@ public unsafe partial class MipsInstructionServiceTable<T, TSigned> : IMipsInstr
         };
 
         var coProc = cpu.CoProcessors[coProcIndex];
+        if (coProc is null)
+        {
+            exec = default;
+            return MipsTrap.CoprocessorUnusable;
+        }
+
         return coProc.Executor.Execute(inst, out exec);
     }
 

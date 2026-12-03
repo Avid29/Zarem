@@ -7,6 +7,7 @@ using Zarem.Emulator.Machine.Memory;
 using Zarem.RiscV.Emulator.Config;
 using Zarem.RiscV.Emulator.Machine;
 using Zarem.RiscV.Emulator.Machine.Enums;
+using Zarem.RiscV.Emulator.Machine.Profiles;
 using Zarem.RiscV.Models.Instructions;
 
 namespace Zarem.RiscV.Emulator.JIT;
@@ -24,12 +25,12 @@ public class RiscVJitCpu<T, TFloat> : RiscVCpu<T, TFloat>
     /// <summary>
     /// Initializes a new instance of the <see cref="RiscVJitCpu{T, TFloat}"/> class.
     /// </summary>
-    public RiscVJitCpu(RiscVEmulatorConfig config, PhysicalBus bus) : base(config, bus)
+    public RiscVJitCpu(RiscVSystemProfile profile) : base(profile)
     {
         _blockCache = new();
         _jitCompiler = new RiscVJitCompiler<T, TFloat>(this);
 
-        bus.AddressWritten += OnAddressWritten;
+        profile.FetchBus.AddressWritten += OnAddressWritten;
     }
 
     /// <inheritdoc/>

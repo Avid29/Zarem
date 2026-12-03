@@ -6,6 +6,7 @@ using Zarem.Descriptors;
 using Zarem.Emulator.Machine;
 using Zarem.N64.Config;
 using Zarem.N64.Machine;
+using Zarem.N64.Machine.Profiles;
 
 namespace Zarem.N64;
 
@@ -29,6 +30,7 @@ public class N64ComputerDescriptor : IComputerDescriptor
         if (config is not N64EmulatorConfig n64Config)
             return null;
 
-        return new Nintendo64(n64Config);
+        var profile = new N64SystemProfile(n64Config);
+        return new Nintendo64(profile);
     }
 }

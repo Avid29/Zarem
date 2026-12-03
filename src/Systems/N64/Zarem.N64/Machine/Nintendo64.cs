@@ -1,11 +1,11 @@
 ﻿// Avishai Dernis 2026
 
-using System;
+using CommunityToolkit.Diagnostics;
+using System.Linq;
 using Zarem.Emulator.Machine;
-using Zarem.Emulator.Machine.Memory;
 using Zarem.Mips.Emulator.Machine;
-using Zarem.N64.Config;
 using Zarem.N64.Devices;
+using Zarem.N64.Machine.Profiles;
 
 namespace Zarem.N64.Machine;
 
@@ -19,18 +19,11 @@ public class Nintendo64 : MipsComputer
     /// <summary>
     /// Initializes a new instance of the <see cref="Nintendo64"/> class.
     /// </summary>
-    public Nintendo64(N64EmulatorConfig config) : base(config, false)
+    public Nintendo64(N64SystemProfile profile) : base(profile)
     {
-        _cartridgeSlot = new N64CartridgeSlot();
-        RealityCoProcessor = new RealityCoProcessor(Memory.Data, Config.ExecutionMode);
-
-        RemapDevices();
+        _cartridgeSlot = Devices.OfType<N64CartridgeSlot>().FirstOrDefault() ??
+            ThrowHelper.ThrowArgumentNullException<N64CartridgeSlot>("Cartridge slot device not found.");
     }
-
-    /// <summary>
-    /// Gets the Reality Co-Processor (RCP) device.
-    /// </summary>
-    public RealityCoProcessor RealityCoProcessor { get; }
 
     /// <summary>
     /// Insert a z64 as a cartridge.
@@ -46,19 +39,5 @@ public class Nintendo64 : MipsComputer
     public void EjectCartridge()
     {
         _cartridgeSlot.UnloadCartridge();
-    }
-
-    /// <inheritdoc/>
-    protected override void MapDevices(MemoryMapper mapper)
-    {
-        if (Config is not N64EmulatorConfig n64Config)
-        {
-            throw new InvalidOperationException("Invalid config type for Nintendo64.");
-        }
-
-        mapper.MapDevice(0x0000_0000, new RdramDevice(n64Config.HasExpansionPak));
-        mapper.MapDevice(RealityCoProcessor.BusRangeBase, RealityCoProcessor);
-        mapper.MapDevice(N64CartridgeSlot.BusRangeBase, _cartridgeSlot);
-        mapper.MapDevice(N64PeripheralInterface.BusRangeBase, new N64PeripheralInterface(n64Config.BiosRomPath));
     }
 }

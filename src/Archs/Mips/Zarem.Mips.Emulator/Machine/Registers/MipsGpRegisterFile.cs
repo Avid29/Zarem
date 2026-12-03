@@ -19,7 +19,15 @@ public unsafe class MipsGPRegisterFile<T> : NumRegisterFile<T>
     /// Initializes a new instance of the <see cref="MipsGPRegisterFile{T}"/> class.
     /// </summary>
     public MipsGPRegisterFile(MipsVersionInfo versionInfo) :
-        base(versionInfo.Generation is < MipsGeneration.R6 ? 34 : 32)
+        this(versionInfo.Generation is < MipsGeneration.R6)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="MipsGPRegisterFile{T}"/> class.
+    /// </summary>
+    public MipsGPRegisterFile(bool hasHiLo) :
+        base(hasHiLo ? 34 : 32)
     {
     }
 
